@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Suficiencia Física Militar</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #1e2b3c 0%, #0f1722 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 30px 35px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            color: #eef4ff;
+        }
+        h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #b7e0ff, #7aa9e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 120, 255, 0.3);
+        }
+        .subhead {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #9bb5d6;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 16px;
+            font-weight: 300;
+        }
+        .card {
+            background: rgba(14, 22, 34, 0.8);
+            border-radius: 24px;
+            padding: 22px 24px;
+            border: 1px solid rgba(80, 150, 255, 0.2);
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.6);
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            color: #c9e0ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #2f7bec;
+            padding-left: 12px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8aa3c2;
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(100, 170, 255, 0.25);
+            border-radius: 16px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+        input:focus, select:focus {
+            border-color: #2f7bec;
+            box-shadow: 0 0 0 3px rgba(47, 123, 236, 0.2);
+        }
+        input::placeholder {
+            color: #4e6179;
+        }
+        .time-inputs {
+            display: flex;
+            gap: 10px;
+        }
+        .time-inputs input {
+            flex: 1;
+            text-align: center;
+        }
+        .row-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 8px 0 28px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: linear-gradient(145deg, #1b4b8c, #0e2f5c);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 12px 20px -8px #00000080, 0 0 0 1px #2f7bec inset;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: linear-gradient(145deg, #2360ab, #123a70);
+            transform: scale(1.01);
+            box-shadow: 0 15px 25px -8px #000, 0 0 0 1px #4b9aff inset;
+        }
+        .btn:active {
+            transform: scale(0.99);
+        }
+        .btn-secondary {
+            background: linear-gradient(145deg, #2d6a4f, #1b4332);
+            box-shadow: 0 12px 20px -8px #00000080, 0 0 0 1px #2d6a4f inset;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(145deg, #40916c, #2d6a4f);
+            box-shadow: 0 15px 25px -8px #000, 0 0 0 1px #40916c inset;
+        }
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .results {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border-left: 6px solid #3a4b62;
+            transition: 0.1s;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .result-item .label {
+            font-weight: 500;
+            color: #b7d0f0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: #2a3a4e;
+            color: #aac4e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+        }
+        .badge.mb { background: #1e7e34; color: #d4ffd9; box-shadow: 0 0 12px #1e7e3466; }
+        .badge.apto { background: #b8860b; color: #fff0cc; box-shadow: 0 0 12px #b8860b66; }
+        .badge.noapto { background: #a12525; color: #ffd9d9; box-shadow: 0 0 12px #a1252566; }
+        .badge.na { background: #3a3a3a; color: #aaaaaa; }
+        .info-text {
+            font-size: 0.8rem;
+            color: #6c86a3;
+            margin-left: 6px;
+            font-weight: 300;
+        }
+        .gender-specific {
+            display: none;
+        }
+        .gender-specific.active {
+            display: block;
+        }
+        .natacion-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .natacion-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: none;
+            font-size: 0.95rem;
+            color: #ccdef5;
+            letter-spacing: normal;
+            cursor: pointer;
+        }
+        .natacion-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2f7bec;
+            margin: 0;
+        }
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .req-table th {
+            text-align: left;
+            padding: 10px 8px;
+            color: #9bb5d6;
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .req-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #d6e5ff;
+            vertical-align: middle;
+        }
+        .req-table tr:last-child td {
+            border-bottom: none;
+        }
+        .req-table .prueba-name {
+            font-weight: 500;
+            color: #c9e0ff;
+        }
+        .req-table .valor-mb {
+            color: #7ee08a;
+            font-weight: 600;
+        }
+        .req-table .valor-apto {
+            color: #ffd966;
+            font-weight: 600;
+        }
+        .req-table .valor-noapto {
+            color: #ff8a8a;
+            font-weight: 400;
+        }
+        .req-table .unidad {
+            font-size: 0.75rem;
+            color: #6c86a3;
+            font-weight: 300;
+        }
+        .req-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .req-header .edad-tag {
+            background: rgba(47, 123, 236, 0.2);
+            border: 1px solid #2f7bec;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #b7d0f0;
+        }
+        .req-header .genero-tag {
+            background: rgba(47, 123, 236, 0.1);
+            border: 1px solid #2f7bec55;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #b7d0f0;
+        }
+        .tabla-wrapper {
+            overflow-x: auto;
+        }
+        .check-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: none;
+            font-size: 0.9rem;
+            color: #ccdef5;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 400;
+            letter-spacing: normal;
+        }
+        .check-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2f7bec;
+            margin: 0;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #141f2e;
+            border: 1px solid #2f7bec;
+            border-radius: 24px;
+            padding: 28px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+        }
+        .modal-box h3 {
+            font-size: 1.2rem;
+            color: #c9e0ff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-box .modal-sub {
+            font-size: 0.85rem;
+            color: #8aa3c2;
+            margin-bottom: 16px;
+        }
+        .modal-box textarea {
+            width: 100%;
+            min-height: 300px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 170, 255, 0.3);
+            border-radius: 14px;
+            padding: 14px;
+            color: #eef4ff;
+            font-family: 'Segoe UI', Roboto, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+        .modal-box textarea:focus {
+            border-color: #2f7bec;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .modal-actions .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            flex: 1;
+            justify-content: center;
+        }
+        .modal-actions .btn-close {
+            background: linear-gradient(145deg, #4a4a4a, #2a2a2a);
+            box-shadow: 0 12px 20px -8px #00000080, 0 0 0 1px #4a4a4a inset;
+        }
+        .modal-actions .btn-close:hover {
+            background: linear-gradient(145deg, #5a5a5a, #3a3a3a);
+        }
+        @media (max-width: 800px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏅 Suficiencia Física</h1>
+    <div class="subhead">Centro de Educación Física Militar · Evaluación según tablas oficiales</div>
+
+    <!-- 1. DATOS PERSONALES -->
+    <div class="card">
+        <h2>👤 Datos personales</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+                <label>Edad (años)</label>
+                <input type="number" id="edad" min="18" max="100" value="25" placeholder="Ej: 25">
+            </div>
+            <div class="form-group">
+                <label>Sexo</label>
+                <select id="sexo">
+                    <option value="M">Masculino (Varón)</option>
+                    <option value="F">Femenino (Dama)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. REQUISITOS IDEALES -->
+    <div class="card">
+        <h2>🎯 Requisitos ideales según tu perfil</h2>
+        <div class="req-header">
+            <span class="edad-tag" id="tagEdad">Edad: 25 años</span>
+            <span class="genero-tag" id="tagGenero">Varón</span>
+        </div>
+        <div class="tabla-wrapper" id="tablaRequisitos"></div>
+    </div>
+
+    <!-- 3. MARCAS OBTENIDAS -->
+    <div class="card">
+        <h2>📋 Marcas obtenidas</h2>
+
+        <div class="form-group">
+            <label>🏃 Carrera 2.400 m (tiempo)</label>
+            <div class="time-inputs">
+                <input type="number" id="minCarrera" min="0" max="60" placeholder="Min" value="10"> 
+                <input type="number" id="segCarrera" min="0" max="59" placeholder="Seg" value="30">
+            </div>
+            <span class="info-text">Formato: minutos y segundos</span>
+        </div>
+
+        <div class="form-group">
+            <label>🧘 Abdominales en 1 min (repeticiones)</label>
+            <input type="number" id="abdominales" min="0" max="200" value="40" placeholder="N° repeticiones">
+        </div>
+
+        <div class="form-group" id="flexSueloGroup">
+            <label>💪 Flexo-extensión de codos en suelo / 1 min (repeticiones)</label>
+            <input type="number" id="flexSuelo" min="0" max="200" value="30" placeholder="N° repeticiones">
+            <label class="check-label">
+                <input type="checkbox" id="flexSueloNoEval"> No evaluar esta prueba (desaparece del resultado)
+            </label>
+        </div>
+
+        <div class="form-group gender-specific" id="barraGroup">
+            <label>🏋️ Flexo-extensión en barra fija (repeticiones)</label>
+            <input type="number" id="flexBarra" min="0" max="100" value="8" placeholder="N° repeticiones">
+            <span class="info-text">Solo para varones</span>
+        </div>
+
+        <div class="form-group">
+            <label>🏊 Natación 50 metros</label>
+            <div class="natacion-options">
+                <label><input type="radio" name="natacion" value="APROBADO" checked> Aprobado</label>
+                <label><input type="radio" name="natacion" value="NO APROBADO"> No aprobado</label>
+            </div>
+            <label class="check-label">
+                <input type="checkbox" id="natacionNoEval"> No evaluar esta prueba (desaparece del resultado)
+            </label>
+        </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="row-buttons">
+        <button class="btn" id="evaluarBtn">📊 Evaluar condición</button>
+        <button class="btn btn-secondary" id="compartirBtn" disabled>📤 Compartir resultado</button>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="card">
+        <h2>📌 Resultados de tu evaluación</h2>
+        <div id="resultadosContainer" class="results">
+            <div class="result-item">
+                <span class="label">Ingresa tus datos y presiona "Evaluar"</span>
+                <span class="badge na">—</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PARA COMPARTIR TEXTO -->
+<div class="modal-overlay" id="modalCompartir">
+    <div class="modal-box">
+        <h3>📤 Compartir resultado</h3>
+        <div class="modal-sub">Copia el texto y pégalo en WhatsApp, Telegram o donde quieras.</div>
+        <textarea id="textoCompartir" readonly></textarea>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" id="copiarTextoBtn">📋 Copiar texto</button>
+            <button class="btn btn-close" id="cerrarModalBtn">✖ Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================= DATOS NORMALIZADOS =================
+    const carreraData = {
+        M: {
+            'APTO MB.': [
+                { min: 18, max: 24, seg: 9*60+22 }, { min: 25, max: 29, seg: 9*60+37 },
+                { min: 30, max: 34, seg: 9*60+52 }, { min: 35, max: 39, seg: 10*60+8 },
+                { min: 40, max: 44, seg: 10*60+30 }, { min: 45, max: 49, seg: 10*60+54 },
+                { min: 50, max: 54, seg: 11*60+18 }, { min: 55, max: 59, seg: 11*60+54 },
+                { min: 60, max: 200, seg: 12*60+36 }
+            ],
+            'APTO': [
+                { min: 18, max: 24, seg: 10*60+22 }, { min: 25, max: 29, seg: 10*60+41 },
+                { min: 30, max: 34, seg: 10*60+58 }, { min: 35, max: 39, seg: 11*60+18 },
+                { min: 40, max: 44, seg: 11*60+42 }, { min: 45, max: 49, seg: 12*60+6 },
+                { min: 50, max: 54, seg: 12*60+36 }, { min: 55, max: 59, seg: 13*60+18 },
+                { min: 60, max: 200, seg: 14*60+4 }
+            ]
+        },
+        F: {
+            'APTO MB.': [
+                { min: 18, max: 24, seg: 10*60+22 }, { min: 25, max: 29, seg: 10*60+41 },
+                { min: 30, max: 34, seg: 10*60+58 }, { min: 35, max: 39, seg: 11*60+18 },
+                { min: 40, max: 44, seg: 11*60+42 }, { min: 45, max: 49, seg: 12*60+6 },
+                { min: 50, max: 54, seg: 12*60+36 }, { min: 55, max: 59, seg: 13*60+18 },
+                { min: 60, max: 200, seg: 14*60+4 }
+            ],
+            'APTO': [
+                { min: 18, max: 24, seg: 11*60+37 }, { min: 25, max: 29, seg: 11*60+58 },
+                { min: 30, max: 34, seg: 12*60+19 }, { min: 35, max: 39, seg: 12*60+40 },
+                { min: 40, max: 44, seg: 13*60+6 }, { min: 45, max: 49, seg: 13*60+36 },
+                { min: 50, max: 54, seg: 14*60+12 }, { min: 55, max: 59, seg: 15*60+0 },
+                { min: 60, max: 200, seg: 15*60+52 }
+            ]
+        }
+    };
+
+    const abdominalesData = {
+        'APTO MB.': [
+            { min: 18, max: 29, reps: 51 }, { min: 30, max: 39, reps: 43 },
+            { min: 40, max: 49, reps: 35 }, { min: 50, max: 59, reps: 31 },
+            { min: 60, max: 200, reps: 26 }
+        ],
+        'APTO': [
+            { min: 18, max: 29, reps: 48 }, { min: 30, max: 39, reps: 39 },
+            { min: 40, max: 49, reps: 30 }, { min: 50, max: 59, reps: 24 },
+            { min: 60, max: 200, reps: 21 }
+        ]
+    };
+
+    const flexSueloData = {
+        M: {
+            'APTO MB.': [
+                { min: 18, max: 29, reps: 40 }, { min: 30, max: 39, reps: 35 },
+                { min: 40, max: 49, reps: 30 }, { min: 50, max: 59, reps: 25 },
+                { min: 60, max: 200, reps: 22 }
+            ],
+            'APTO': [
+                { min: 18, max: 29, reps: 35 }, { min: 30, max: 39, reps: 30 },
+                { min: 40, max: 49, reps: 25 }, { min: 50, max: 59, reps: 21 },
+                { min: 60, max: 200, reps: 18 }
+            ]
+        },
+        F: {
+            'APTO MB.': [
+                { min: 18, max: 29, reps: 36 }, { min: 30, max: 39, reps: 32 },
+                { min: 40, max: 49, reps: 29 }, { min: 50, max: 59, reps: 25 },
+                { min: 60, max: 200, reps: 20 }
+            ],
+            'APTO': [
+                { min: 18, max: 29, reps: 30 }, { min: 30, max: 39, reps: 27 },
+                { min: 40, max: 49, reps: 24 }, { min: 50, max: 59, reps: 21 },
+                { min: 60, max: 200, reps: 17 }
+            ]
+        }
+    };
+
+    const barraData = {
+        'APTO MB.': [
+            { min: 18, max: 29, reps: 13 }, { min: 30, max: 39, reps: 11 },
+            { min: 40, max: 49, reps: 7 }, { min: 50, max: 59, reps: 4 }
+        ],
+        'APTO': [
+            { min: 18, max: 29, reps: 9 }, { min: 30, max: 39, reps: 8 },
+            { min: 40, max: 49, reps: 5 }, { min: 50, max: 59, reps: 3 }
+        ]
+    };
+
+    // ================= FUNCIONES AUXILIARES =================
+    function formatTime(seg) {
+        const m = Math.floor(seg / 60);
+        const s = seg % 60;
+        return `${m}' ${s.toString().padStart(2, '0')}"`;
+    }
+
+    function getCarreraNivel(sexo, edad, tiempoSeg) {
+        const tabla = carreraData[sexo];
+        for (let r of tabla['APTO MB.']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (tiempoSeg <= r.seg) return 'APTO MB.';
+                break;
+            }
+        }
+        for (let r of tabla['APTO']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (tiempoSeg <= r.seg) return 'APTO';
+                break;
+            }
+        }
+        return 'NO APTO';
+    }
+
+    function getAbdominalesNivel(edad, reps) {
+        for (let r of abdominalesData['APTO MB.']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO MB.';
+                break;
+            }
+        }
+        for (let r of abdominalesData['APTO']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO';
+                break;
+            }
+        }
+        return 'NO APTO';
+    }
+
+    function getFlexSueloNivel(sexo, edad, reps) {
+        const tabla = flexSueloData[sexo];
+        for (let r of tabla['APTO MB.']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO MB.';
+                break;
+            }
+        }
+        for (let r of tabla['APTO']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO';
+                break;
+            }
+        }
+        return 'NO APTO';
+    }
+
+    function getBarraNivel(edad, reps) {
+        if (edad > 59) return 'NO APTO';
+        for (let r of barraData['APTO MB.']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO MB.';
+                break;
+            }
+        }
+        for (let r of barraData['APTO']) {
+            if (edad >= r.min && edad <= r.max) {
+                if (reps >= r.reps) return 'APTO';
+                break;
+            }
+        }
+        return 'NO APTO';
+    }
+
+    // ================= REQUISITOS IDEALES =================
+    function getRequisitos(sexo, edad) {
+        const cMB = carreraData[sexo]['APTO MB.'].find(r => edad >= r.min && edad <= r.max);
+        const cAPTO = carreraData[sexo]['APTO'].find(r => edad >= r.min && edad <= r.max);
+        const carreraMB = cMB ? formatTime(cMB.seg) : '—';
+        const carreraAPTO = cAPTO ? formatTime(cAPTO.seg) : '—';
+        const carreraNoApto = cAPTO ? `> ${formatTime(cAPTO.seg)}` : '—';
+
+        const aMB = abdominalesData['APTO MB.'].find(r => edad >= r.min && edad <= r.max);
+        const aAPTO = abdominalesData['APTO'].find(r => edad >= r.min && edad <= r.max);
+        const abdoMB = aMB ? aMB.reps : '—';
+        const abdoAPTO = aAPTO ? aAPTO.reps : '—';
+        const abdoNoApto = aAPTO ? `< ${aAPTO.reps}` : '—';
+
+        const fsMB = flexSueloData[sexo]['APTO MB.'].find(r => edad >= r.min && edad <= r.max);
+        const fsAPTO = flexSueloData[sexo]['APTO'].find(r => edad >= r.min && edad <= r.max);
+        const flexMB = fsMB ? fsMB.reps : '—';
+        const flexAPTO = fsAPTO ? fsAPTO.reps : '—';
+        const flexNoApto = fsAPTO ? `< ${fsAPTO.reps}` : '—';
+
+        let barraMB = 'No aplica', barraAPTO = 'No aplica', barraNoApto = 'No aplica';
+        if (sexo === 'M') {
+            if (edad > 59) {
+                barraMB = '—'; barraAPTO = '—'; barraNoApto = 'No hay tabla (>59)';
+            } else {
+                const bMB = barraData['APTO MB.'].find(r => edad >= r.min && edad <= r.max);
+                const bAPTO = barraData['APTO'].find(r => edad >= r.min && edad <= r.max);
+                barraMB = bMB ? bMB.reps : '—';
+                barraAPTO = bAPTO ? bAPTO.reps : '—';
+                barraNoApto = bAPTO ? `< ${bAPTO.reps}` : '—';
+            }
+        }
+
+        return [
+            { prueba: '🏃 Carrera 2.400 m', unidad: 'tiempo', mb: carreraMB, apto: carreraAPTO, noapto: carreraNoApto },
+            { prueba: '🧘 Abdominales 1 min', unidad: 'reps', mb: abdoMB, apto: abdoAPTO, noapto: abdoNoApto },
+            { prueba: '💪 Flexo-ext. codos suelo', unidad: 'reps', mb: flexMB, apto: flexAPTO, noapto: flexNoApto },
+            { prueba: '🏋️ Flexo-ext. barra fija', unidad: 'reps', mb: barraMB, apto: barraAPTO, noapto: barraNoApto, soloM: true },
+            { prueba: '🏊 Natación 50 m', unidad: 'estado', mb: 'Aprobado', apto: 'Aprobado', noapto: 'No aprobado' }
+        ];
+    }
+
+    function renderTablaRequisitos() {
+        const edad = parseInt(document.getElementById('edad').value) || 25;
+        const sexo = document.getElementById('sexo').value;
+        const generoTexto = sexo === 'M' ? 'Varón' : 'Dama';
+
+        document.getElementById('tagEdad').textContent = `Edad: ${edad} años`;
+        document.getElementById('tagGenero').textContent = generoTexto;
+
+        const requisitos = getRequisitos(sexo, edad);
+        let html = `<table class="req-table">
+            <thead>
+                <tr>
+                    <th>Prueba</th>
+                    <th>APTO MB. <span class="unidad">(mínimo)</span></th>
+                    <th>APTO <span class="unidad">(mínimo)</span></th>
+                    <th>NO APTO</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+        requisitos.forEach(r => {
+            if (r.soloM && sexo !== 'M') return;
+            const unidadMB = r.unidad === 'tiempo' ? '' : (r.unidad === 'reps' ? ' reps' : '');
+            const unidadAPTO = unidadMB;
+            html += `<tr>
+                <td class="prueba-name">${r.prueba}</td>
+                <td class="valor-mb">${r.mb}${unidadMB}</td>
+                <td class="valor-apto">${r.apto}${unidadAPTO}</td>
+                <td class="valor-noapto">${r.noapto}${unidadAPTO}</td>
+            </tr>`;
+        });
+
+        html += `</tbody></table>`;
+        document.getElementById('tablaRequisitos').innerHTML = html;
+    }
+
+    // ================= EVALUACIÓN DE MARCAS =================
+    let ultimosResultados = null;
+
+    function renderResultados() {
+        const edad = parseInt(document.getElementById('edad').value);
+        const sexo = document.getElementById('sexo').value;
+        if (isNaN(edad) || edad < 18) {
+            alert('Ingresa una edad válida (18 o más).');
+            return;
+        }
+
+        const minCarrera = parseInt(document.getElementById('minCarrera').value) || 0;
+        const segCarrera = parseInt(document.getElementById('segCarrera').value) || 0;
+        const tiempoCarrera = minCarrera * 60 + segCarrera;
+
+        const abdominales = parseInt(document.getElementById('abdominales').value) || 0;
+        const flexSuelo = parseInt(document.getElementById('flexSuelo').value) || 0;
+        const flexBarra = parseInt(document.getElementById('flexBarra').value) || 0;
+
+        const flexSueloNoEval = document.getElementById('flexSueloNoEval').checked;
+        const natacionNoEval = document.getElementById('natacionNoEval').checked;
+        const natacion = document.querySelector('input[name="natacion"]:checked').value;
+
+        const nivelCarrera = getCarreraNivel(sexo, edad, tiempoCarrera);
+        const nivelAbdominales = getAbdominalesNivel(edad, abdominales);
+        const nivelFlexSuelo = flexSueloNoEval ? null : getFlexSueloNivel(sexo, edad, flexSuelo);
+        let nivelBarra = null;
+        if (sexo === 'M') nivelBarra = getBarraNivel(edad, flexBarra);
+        // Natación: APROBADO = 'APTO MB.' (equivale a la máxima categoría en esta prueba binaria); NO APROBADO = 'NO APTO'
+        const nivelNatacion = natacionNoEval ? null : (natacion === 'APROBADO' ? 'APTO MB.' : 'NO APTO');
+
+        function badgeClass(nivel) {
+            if (nivel === 'APTO MB.') return 'badge mb';
+            if (nivel === 'APTO') return 'badge apto';
+            if (nivel === 'NO APTO') return 'badge noapto';
+            return 'badge na';
+        }
+
+        let html = '';
+
+        html += `<div class="result-item">
+            <span class="label">🏃 Carrera 2.400 m <span class="info-text">(${minCarrera}'${segCarrera.toString().padStart(2,'0')}")</span></span>
+            <span class="${badgeClass(nivelCarrera)}">${nivelCarrera}</span>
+        </div>`;
+
+        html += `<div class="result-item">
+            <span class="label">🧘 Abdominales 1 min <span class="info-text">(${abdominales} reps)</span></span>
+            <span class="${badgeClass(nivelAbdominales)}">${nivelAbdominales}</span>
+        </div>`;
+
+        if (!flexSueloNoEval) {
+            html += `<div class="result-item">
+                <span class="label">💪 Flexo-ext. codos suelo <span class="info-text">(${flexSuelo} reps)</span></span>
+                <span class="${badgeClass(nivelFlexSuelo)}">${nivelFlexSuelo}</span>
+            </div>`;
+        }
+
+        if (sexo === 'M') {
+            html += `<div class="result-item">
+                <span class="label">🏋️ Flexo-ext. barra fija <span class="info-text">(${flexBarra} reps)</span></span>
+                <span class="${badgeClass(nivelBarra)}">${nivelBarra}</span>
+            </div>`;
+        } else {
+            html += `<div class="result-item">
+                <span class="label">🏋️ Flexo-ext. barra fija</span>
+                <span class="badge na">NO APLICA (DAMAS)</span>
+            </div>`;
+        }
+
+        if (!natacionNoEval) {
+            const natBadge = natacion === 'APROBADO' ? 'badge mb' : 'badge noapto';
+            const natTexto = natacion === 'APROBADO' ? 'APROBADO (APTO MB.)' : 'NO APROBADO (NO APTO)';
+            html += `<div class="result-item">
+                <span class="label">🏊 Natación 50 m</span>
+                <span class="${natBadge}">${natTexto}</span>
+            </div>`;
+        }
+
+        // ================= CÁLCULO GLOBAL CORREGIDO =================
+        // Reunir SOLO las pruebas evaluadas (las no evaluadas no cuentan)
+        const nivelesEvaluados = [nivelCarrera, nivelAbdominales];
+        if (nivelFlexSuelo) nivelesEvaluados.push(nivelFlexSuelo);
+        if (sexo === 'M' && nivelBarra) nivelesEvaluados.push(nivelBarra);
+        if (nivelNatacion) nivelesEvaluados.push(nivelNatacion);
+
+        let condicionGlobal;
+        if (nivelesEvaluados.includes('NO APTO')) {
+            // Si CUALQUIER prueba evaluada es NO APTO → NO APTO
+            condicionGlobal = 'NO APTO';
+        } else if (nivelesEvaluados.every(n => n === 'APTO MB.')) {
+            // Solo si TODAS las pruebas evaluadas son APTO MB. → APTO MUY BUENO
+            condicionGlobal = 'APTO MUY BUENO';
+        } else {
+            // Si hay al menos una APTO (pero ninguna NO APTO, y no todas MB) → APTO
+            condicionGlobal = 'APTO';
+        }
+
+        if (condicionGlobal === 'NO APTO') {
+            html += `<div class="result-item" style="border-left-color: #a12525; background: rgba(161,37,37,0.15);">
+                <span class="label">⚠️ CONDICIÓN GLOBAL</span>
+                <span class="badge noapto">NO APTO</span>
+            </div>`;
+        } else if (condicionGlobal === 'APTO MUY BUENO') {
+            html += `<div class="result-item" style="border-left-color: #1e7e34; background: rgba(30,126,52,0.15);">
+                <span class="label">🏆 CONDICIÓN GLOBAL</span>
+                <span class="badge mb">APTO MUY BUENO</span>
+            </div>`;
+        } else {
+            html += `<div class="result-item" style="border-left-color: #b8860b; background: rgba(184,134,11,0.15);">
+                <span class="label">✅ CONDICIÓN GLOBAL</span>
+                <span class="badge apto">APTO</span>
+            </div>`;
+        }
+
+        document.getElementById('resultadosContainer').innerHTML = html;
+
+        // Guardar datos para compartir
+        const generoTexto = sexo === 'M' ? 'Varón' : 'Dama';
+        ultimosResultados = {
+            edad,
+            sexo,
+            generoTexto,
+            minCarrera,
+            segCarrera,
+            abdominales,
+            flexSuelo,
+            flexSueloNoEval,
+            flexBarra,
+            natacion,
+            natacionNoEval,
+            nivelCarrera,
+            nivelAbdominales,
+            nivelFlexSuelo,
+            nivelBarra,
+            nivelNatacion,
+            condicionGlobal
+        };
+        document.getElementById('compartirBtn').disabled = false;
+    }
+
+    // ================= GENERAR TEXTO PARA COMPARTIR =================
+    function generarTextoCompartir() {
+        if (!ultimosResultados) return '';
+        const r = ultimosResultados;
+
+        let lineas = [];
+        lineas.push('🏅 *SUFICIENCIA FÍSICA MILITAR*');
+        lineas.push('Centro de Educación Física Militar');
+        lineas.push('');
+        lineas.push(`👤 *${r.generoTexto}* · *${r.edad} años*`);
+        lineas.push('─────────────────────');
+        lineas.push('');
+
+        lineas.push(`🏃 *Carrera 2.400 m:* ${r.minCarrera}'${r.segCarrera.toString().padStart(2,'0')}"`);
+        lineas.push(`   ➤ ${r.nivelCarrera}`);
+        lineas.push('');
+
+        lineas.push(`🧘 *Abdominales 1 min:* ${r.abdominales} reps`);
+        lineas.push(`   ➤ ${r.nivelAbdominales}`);
+        lineas.push('');
+
+        if (!r.flexSueloNoEval) {
+            lineas.push(`💪 *Flexo-ext. codos suelo:* ${r.flexSuelo} reps`);
+            lineas.push(`   ➤ ${r.nivelFlexSuelo}`);
+            lineas.push('');
+        }
+
+        if (r.sexo === 'M') {
+            lineas.push(`🏋️ *Flexo-ext. barra fija:* ${r.flexBarra} reps`);
+            lineas.push(`   ➤ ${r.nivelBarra}`);
+            lineas.push('');
+        } else {
+            lineas.push(`🏋️ *Flexo-ext. barra fija:* No aplica (Damas)`);
+            lineas.push('');
+        }
+
+        if (!r.natacionNoEval) {
+            const natTexto = r.natacion === 'APROBADO' ? 'APROBADO (APTO MB.)' : 'NO APROBADO (NO APTO)';
+            lineas.push(`🏊 *Natación 50 m:* ${natTexto}`);
+            lineas.push('');
+        }
+
+        lineas.push('─────────────────────');
+        lineas.push(`🏆 *CONDICIÓN GLOBAL: ${r.condicionGlobal}*`);
+        lineas.push('');
+        lineas.push('_Evaluado según tablas oficiales del CEFM_');
+
+        return lineas.join('\n');
+    }
+
+    // ================= COMPARTIR =================
+    async function compartirResultado() {
+        if (!ultimosResultados) {
+            alert('Primero debes evaluar tu condición.');
+            return;
+        }
+
+        const texto = generarTextoCompartir();
+
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: 'Resultado Suficiencia Física Militar',
+                    text: texto
+                });
+                return;
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+            }
+        }
+
+        const modal = document.getElementById('modalCompartir');
+        const textarea = document.getElementById('textoCompartir');
+        textarea.value = texto;
+        modal.classList.add('active');
+
+        try {
+            await navigator.clipboard.writeText(texto);
+            document.getElementById('copiarTextoBtn').textContent = '✅ ¡Copiado!';
+            setTimeout(() => {
+                document.getElementById('copiarTextoBtn').textContent = '📋 Copiar texto';
+            }, 2000);
+        } catch (e) {
+            // Si falla, el usuario puede copiar manualmente
+        }
+    }
+
+    // ================= EVENTOS =================
+    function actualizarGenero() {
+        const sexo = document.getElementById('sexo').value;
+        const barraGroup = document.getElementById('barraGroup');
+        if (sexo === 'M') {
+            barraGroup.classList.add('active');
+        } else {
+            barraGroup.classList.remove('active');
+        }
+        renderTablaRequisitos();
+    }
+
+    document.getElementById('sexo').addEventListener('change', () => {
+        actualizarGenero();
+        renderResultados();
+    });
+
+    document.getElementById('edad').addEventListener('input', () => {
+        renderTablaRequisitos();
+    });
+
+    document.getElementById('evaluarBtn').addEventListener('click', () => {
+        renderTablaRequisitos();
+        renderResultados();
+    });
+
+    document.getElementById('compartirBtn').addEventListener('click', compartirResultado);
+
+    document.getElementById('flexSueloNoEval').addEventListener('change', renderResultados);
+    document.getElementById('natacionNoEval').addEventListener('change', renderResultados);
+
+    document.getElementById('copiarTextoBtn').addEventListener('click', async () => {
+        const texto = document.getElementById('textoCompartir').value;
+        try {
+            await navigator.clipboard.writeText(texto);
+            document.getElementById('copiarTextoBtn').textContent = '✅ ¡Copiado!';
+            setTimeout(() => {
+                document.getElementById('copiarTextoBtn').textContent = '📋 Copiar texto';
+            }, 2000);
+        } catch (e) {
+            const textarea = document.getElementById('textoCompartir');
+            textarea.select();
+            document.execCommand('copy');
+            document.getElementById('copiarTextoBtn').textContent = '✅ ¡Copiado!';
+            setTimeout(() => {
+                document.getElementById('copiarTextoBtn').textContent = '📋 Copiar texto';
+            }, 2000);
+        }
+    });
+
+    document.getElementById('cerrarModalBtn').addEventListener('click', () => {
+        document.getElementById('modalCompartir').classList.remove('active');
+    });
+
+    document.getElementById('modalCompartir').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalCompartir')) {
+            document.getElementById('modalCompartir').classList.remove('active');
+        }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        actualizarGenero();
+        renderTablaRequisitos();
+        renderResultados();
+    });
+</script>
+</body>
+</html>
